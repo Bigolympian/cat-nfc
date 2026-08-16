@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cats With Me</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      margin-bottom: 25px;
+      color: #666;
+    }
+
+    .cat {
+      width: 100%;
+      padding: 22px;
+      margin: 12px 0;
+      border: 3px solid #ddd;
+      border-radius: 16px;
+      background: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .cat.selected {
+      border-color: #333;
+      background: #e8e8e8;
+    }
+
+    #textButton {
+      width: 100%;
+      padding: 20px;
+      margin-top: 20px;
+      border: none;
+      border-radius: 16px;
+      background: #333;
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #textButton:disabled {
+      background: #aaa;
+      cursor: not-allowed;
+    }
+
+    #status {
+      margin-top: 15px;
+      min-height: 24px;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>🐾 Cats With Me</h1>
+
+    <div class="subtitle">
+      Select all the cats you have with you.
+    </div>
+
+    <button class="cat" data-cat="Aurora">
+      🐱 Aurora
+    </button>
+
+    <button class="cat" data-cat="Luna">
+      🐱 Luna
+    </button>
+
+    <button class="cat" data-cat="Eve">
+      🐱 Eve
+    </button>
+
+    <button id="textButton" disabled>
+      TEXT
+    </button>
+
+    <div id="status"></div>
+
+  </div>
+
+  <script>
+    const phoneNumber = "+18005550199";
+
+    const catButtons = document.querySelectorAll(".cat");
+    const textButton = document.getElementById("textButton");
+    const status = document.getElementById("status");
+
+    catButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        button.classList.toggle("selected");
+
+        const selectedCats =
+          document.querySelectorAll(".cat.selected");
+
+        textButton.disabled = selectedCats.length === 0;
+      });
+    });
+
+    textButton.addEventListener("click", () => {
+
+      const selectedCats =
+        Array.from(document.querySelectorAll(".cat.selected"))
+          .map(button => button.dataset.cat);
+
+      let message;
+
+      if (selectedCats.length === 1) {
+        message = `I have ${selectedCats[0]} with me.`;
+      } else if (selectedCats.length === 2) {
+        message =
+          `I have ${selectedCats[0]} and ${selectedCats[1]} with me.`;
+      } else {
+        message =
+          `I have ${selectedCats[0]}, ${selectedCats[1]}, and ${selectedCats[2]} with me.`;
+      }
+
+      const smsUrl =
+        `sms:${phoneNumber}?body=${encodeURIComponent(message)}`;
+
+      window.location.href = smsUrl;
+    });
+  </script>
+
+</body>
+</html>
